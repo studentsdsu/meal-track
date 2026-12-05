@@ -1,102 +1,319 @@
-*{
+/* ===== Colors in one place (change these to re-theme the site) ===== */
+:root {
+    --green: #34784c;
+    --green-dark: #24573a;
+    --green-light: #e5f1e5;
+    --bg: #f7faf6;
+    --text: #26352c;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+* {
     box-sizing: border-box;
 }
+
+html {
+    scroll-behavior: smooth;          /* nav links glide instead of jumping */
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f7faf6;
-    color:#26352c;
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.6;
 }
-h2{
-    color: #34784c;
-    margin-bottom: 20px;
 
-}
-h3{
-    color: #34784c;
+h2 {
+    color: var(--green);
+    font-size: 32px;
+    margin: 0 0 20px;
 }
 
-header{
+h3 {
+    color: var(--green);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===== Header ===== */
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap:wrap;
+    flex-wrap: wrap;
     padding: 15px 8%;
     background-color: white;
     box-shadow: 0 2px 8px #00000010;
+    position: sticky;                 /* header stays at top when scrolling */
+    top: 0;
+    z-index: 10;
 }
-header h1{
-    color: #34784c;
-    flex-wrap: wrap;
-    gap:18px;
 
+.logo {
+    color: var(--green);
+    margin: 0;
+    font-size: 26px;
 }
-nav a{
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a {
     text-decoration: none;
-    color: #34784c;
-    font-weight: bold;
-}
-nav a:hover{
-    color: #34784c;
+    color: var(--green);
+    font-weight: 600;
+    position: relative;
 }
 
+/* animated underline on hover */
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--green);
+    transition: width 0.25s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== Hero ===== */
 .hero {
-    text-align: center;
-    padding: 90px 20px;
-    background-color: #e5f1e5
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 8%;
+    background: linear-gradient(135deg, var(--green-light), #ffffff);
 }
-.hero h2 {
-    max-width: 38px;
-    margin-bottom:15px;
+
+.hero-text {
+    flex: 1;
 }
-.hero p{
-    max-width: 650px;
-    margin: 0 auto;
+
+.hero-text h2 {
+    font-size: 48px;
+    line-height: 1.15;
+    max-width: 480px;                 /* was 38px - that squished the heading */
+}
+
+.hero-text p {
     font-size: 18px;
+    max-width: 500px;
+    margin-bottom: 30px;
 }
 
-#Company h3,
-#problem h3{
-    margin-top: 30px;
+.hero-image {
+    flex: 1;
 }
 
-.member-card{
+.hero-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;                /* crops the photo neatly instead of stretching it */
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    background-color: var(--green-light);  /* shows while image is missing/loading */
+}
+
+/* ===== Button ===== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: var(--green);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+/* ===== General sections ===== */
+.section {
+    padding: 70px 8%;
+}
+
+.section > h2 {
+    text-align: center;
+}
+
+.section.alt {
     background-color: white;
-    padding:25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 10px #00000010;
-    border-top:4px solid #34784c;
-    flex: 1 1 220px;
-    max-width: 300px;
 }
 
-.member-card h3{
-    margin-top: 5px;
+.center {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
 }
 
-.member-card p{
-    font-size:15px;
+.mission {
+    margin-top: 30px;
+    padding: 20px 30px;
+    background-color: var(--green-light);
+    border-left: 5px solid var(--green);
+    border-radius: 8px;
 }
 
-#member{
-    padding-bottom: 70px;
+.mission h3 {
+    margin-top: 0;
 }
 
-@media(max-width:768px){
-    header{
+/* ===== Problem / Solution ===== */
+.two-col {
+    display: flex;
+    gap: 30px;
+}
+
+.card {
+    flex: 1;
+    padding: 30px;
+    border-radius: 12px;
+    background-color: var(--bg);
+    box-shadow: var(--shadow);
+}
+
+.card.highlight {
+    background-color: var(--green);
+    color: white;
+}
+
+.card.highlight h2 {
+    color: white;
+}
+
+/* ===== Features ===== */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.feature-card {
+    flex: 1 1 250px;
+    max-width: 320px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);      /* card lifts up on hover */
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.icon {
+    font-size: 40px;
+}
+
+/* ===== Team ===== */
+.members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+}
+
+.member-card {
+    background-color: var(--bg);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--green);
+    flex: 1 1 200px;
+    max-width: 230px;
+    text-align: center;
+    transition: transform 0.25s;
+}
+
+.member-card:hover {
+    transform: translateY(-6px);
+}
+
+.member-card h3 {
+    margin: 10px 0 0;
+}
+
+.member-card p {
+    font-size: 15px;
+    margin: 5px 0;
+}
+
+.role {
+    color: var(--green);
+    font-weight: 600;
+}
+
+/* round profile picture (works for both <div> initials and <img> photos) */
+.avatar {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: var(--green);
+    color: white;
+    font-size: 36px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 25px;
+    background-color: var(--green);
+    color: white;
+}
+
+/* ===== Phones / small screens ===== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+    .hero,
+    .two-col {
         flex-direction: column;
         text-align: center;
     }
-    nav{
-        justify-content: center;
-        gap:12px;
+    .hero-text h2 {
+        font-size: 32px;
+        max-width: none;
     }
-    .hero h2{
-        font-size: 28px;
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
     }
-    section{
-        padding:40px 5%
+    .hero-image img {
+        height: 250px;
+    }
+    .section {
+        padding: 40px 5%;
     }
 }
-
