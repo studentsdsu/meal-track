@@ -13,7 +13,7 @@
 }
 
 html {
-    scroll-behavior: smooth;          /* nav links glide instead of jumping */
+    scroll-behavior: smooth;         
 }
 
 body {
@@ -48,7 +48,7 @@ header {
     padding: 15px 8%;
     background-color: white;
     box-shadow: 0 2px 8px #00000010;
-    position: sticky;                 /* header stays at top when scrolling */
+    position: sticky;                
     top: 0;
     z-index: 10;
 }
@@ -103,7 +103,7 @@ nav a:hover::after {
 .hero-text h2 {
     font-size: 48px;
     line-height: 1.15;
-    max-width: 480px;                 /* was 38px - that squished the heading */
+    max-width: 480px;                
 }
 
 .hero-text p {
@@ -119,10 +119,10 @@ nav a:hover::after {
 .hero-image img {
     width: 100%;
     height: 380px;
-    object-fit: cover;                /* crops the photo neatly instead of stretching it */
+    object-fit: cover;               
     border-radius: 20px;
     box-shadow: var(--shadow);
-    background-color: var(--green-light);  /* shows while image is missing/loading */
+    background-color: var(--green-light); 
 }
 
 /* ===== Button ===== */
@@ -216,7 +216,7 @@ nav a:hover::after {
 }
 
 .feature-card:hover {
-    transform: translateY(-6px);      /* card lifts up on hover */
+    transform: translateY(-6px);    
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
@@ -262,7 +262,6 @@ nav a:hover::after {
     font-weight: 600;
 }
 
-/* round profile picture (works for both <div> initials and <img> photos) */
 .avatar {
     width: 90px;
     height: 90px;
